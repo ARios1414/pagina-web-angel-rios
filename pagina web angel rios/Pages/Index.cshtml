@@ -1,0 +1,114 @@
+﻿@page
+@model pagina_web_angel_rios.Pages.IndexModel
+@{
+    ViewData["Title"] = "Registro - Industrias Ríos";
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"]</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: white;
+            background: linear-gradient(to bottom, #d1b3ff, #f7c1e3); /* morado claro a rosa pastel */
+        }
+
+
+        .contenedor {
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 40px;
+            max-width: 500px;
+            margin: 80px auto;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+        }
+
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button {
+            background-color: #1abc9c;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+            button:hover {
+                background-color: #16a085;
+            }
+
+        label {
+            margin-top: 15px;
+            display: block;
+        }
+
+        h1, h2 {
+            text-align: center;
+        }
+
+        p {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 20px;
+            color: #f1c40f;
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <h1>Industrias Ríos</h1>
+        <h2>Formulario de Registro</h2>
+
+        <form method="post">
+            <label>Nombres</label>
+            <input type="text" asp-for="Nombre" placeholder="Ingresa tu nombre" required />
+
+            <label>Apellidos</label>
+            <input type="text" asp-for="Apellido" placeholder="Ingresa tus apellidos" required />
+
+            <label>Teléfono</label>
+            <input type="text" asp-for="Telefono" placeholder="Ingresa tu teléfono" />
+
+            <label>Correo</label>
+            <input type="email" asp-for="Correo" placeholder="Ingresa tu email" required />
+
+            <label>Contraseña</label>
+            <input type="password" asp-for="Contraseña" placeholder="Crea una contraseña" required />
+
+            <label>Dirección</label>
+            <input type="text" asp-for="Direccion" placeholder="Domicilio" />
+
+            <label>Género</label>
+            <select asp-for="Genero" required>
+                <option value="">Selecciona tu género</option>
+                <option value="Hombre">Hombre</option>
+                <option value="Mujer">Mujer</option>
+                <option value="LGBTQ">LGBTQ</option>
+            </select>
+
+
+
+
+            <label>Fecha de registro</label>
+            <input type="datetime-local" asp-for="FechaRegistro" />
+
+            <br /><br />
+            <button type="submit">Registrarte</button>
+        </form>
+
+        @if (!string.IsNullOrEmpty(Model.Mensaje))
+        {
+            <p>@Model.Mensaje</p>
+        }
+    </div>
+</body>
+</html>
